@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "author": "Brian Mara",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp1",
+      "top": -116.86,
+      "left": 224.5,
+      "rotate": 90,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 121.6,
+      "left": 140,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -453.2,
+      "left": 130.4,
+      "attrs": {}
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -86.2, "left": 508.8, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -45, "left": 527.1, "rotate": 90, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 50.4, "left": 520.2, "rotate": 90, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "ac_live", "top": -200, "left": 660, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "heater_led",
+      "top": -109.2,
+      "left": 685.4,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "esp1:13", "keypad1:R1", "green", [] ],
+    [ "esp1:12", "keypad1:R2", "green", [] ],
+    [ "esp1:14", "keypad1:R3", "green", [] ],
+    [ "esp1:27", "keypad1:R4", "green", [] ],
+    [ "esp1:26", "keypad1:C1", "green", [] ],
+    [ "esp1:25", "keypad1:C2", "green", [] ],
+    [ "esp1:33", "keypad1:C3", "green", [] ],
+    [ "esp1:32", "keypad1:C4", "green", [] ],
+    [ "esp1:21", "lcd1:SDA", "green", [ "v57.6", "h-172.8", "v76.6" ] ],
+    [ "esp1:22", "lcd1:SCL", "green", [ "v48", "h-211.2", "v95.7" ] ],
+    [ "esp1:5V", "lcd1:VCC", "red", [] ],
+    [ "esp1:GND.2", "lcd1:GND", "black", [ "v9.6", "h-211.2" ] ],
+    [ "esp1:23", "relay1:IN", "green", [ "v-9.6", "h67.2", "v-76.6" ] ],
+    [ "esp1:5V", "relay1:VCC", "red", [] ],
+    [ "esp1:GND.2", "relay1:GND", "black", [] ],
+    [ "relay1:COM", "ac_live:VCC", "red", [] ],
+    [ "relay1:NO", "heater_led:A", "orange", [] ],
+    [ "heater_led:C", "ac_live:VCC", "black", [] ],
+    [ "esp1:4", "dht1:SDA", "green", [ "v28.8", "h259.2" ] ],
+    [ "esp1:5V", "dht1:VCC", "red", [] ],
+    [ "esp1:GND.2", "dht1:GND", "black", [] ],
+    [ "esp1:19", "bz1:2", "green", [ "v19.2", "h220.8", "v34.3" ] ],
+    [ "esp1:GND.2", "bz1:1", "black", [] ]
+  ],
+  "dependencies": {}
+}
